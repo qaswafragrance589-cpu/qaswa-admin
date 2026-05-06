@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QASWA Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0A0806;
+  color:#D4B96A;
+}
+.header {
+  padding:15px;
+  border-bottom:1px solid #2A2118;
+  font-size:20px;
+  font-weight:bold;
+}
+.container {
+  padding:20px;
+}
+.card {
+  background:#110E09;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+input, button {
+  padding:8px;
+  margin:5px;
+}
+button {
+  background:#C9A84C;
+  border:none;
+  cursor:pointer;
+}
+table {
+  width:100%;
+  margin-top:10px;
+}
+td, th {
+  padding:8px;
+  border-bottom:1px solid #2A2118;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">QASWA ADMIN PANEL</div>
+
+<div class="container">
+
+<div class="card">
+<h3>Add Order</h3>
+<input id="name" placeholder="Customer Name">
+<input id="product" placeholder="Product">
+<input id="amount" type="number" placeholder="Amount">
+<button onclick="addOrder()">Add</button>
+</div>
+
+<div class="card">
+<h3>Orders</h3>
+<table id="ordersTable">
+<tr>
+<th>Name</th>
+<th>Product</th>
+<th>Amount</th>
+</tr>
+</table>
+</div>
+
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+function render() {
+  const table = document.getElementById("ordersTable");
+  table.innerHTML = `
+  <tr>
+    <th>Name</th>
+    <th>Product</th>
+    <th>Amount</th>
+  </tr>`;
+
+  orders.forEach(o => {
+    table.innerHTML += `
+    <tr>
+      <td>${o.name}</td>
+      <td>${o.product}</td>
+      <td>₹${o.amount}</td>
+    </tr>`;
+  });
+}
+
+function addOrder() {
+  const name = document.getElementById("name").value;
+  const product = document.getElementById("product").value;
+  const amount = document.getElementById("amount").value;
+
+  if(!name || !product || !amount) {
+    alert("Fill all fields");
+    return;
+  }
+
+  orders.push({name, product, amount});
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  document.getElementById("name").value="";
+  document.getElementById("product").value="";
+  document.getElementById("amount").value="";
+
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
